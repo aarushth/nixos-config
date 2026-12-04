@@ -1,0 +1,48 @@
+-----------------------
+---- LOOK AND FEEL ----
+-----------------------
+
+hl.config({
+	general = {
+		gaps_in = 2,
+		gaps_out = 1,
+		border_size = 2,
+		col = {
+			active_border = { colors = { "rgba(4B09F5ee)", "rgba(02C939ee)" }, angle = 45 },
+			inactive_border = "rgba(595959aa)",
+		},
+		resize_on_border = true,
+		allow_tearing = false,
+		layout = "dwindle",
+	},
+	dwindle = {
+		preserve_split = true,
+	},
+	xwayland = {
+		force_zero_scaling = true,
+	},
+	decoration = {
+		rounding = 0,
+		shadow = {
+			enabled = false,
+		},
+		blur = {
+			enabled = true,
+			size = 7,
+			passes = 2,
+		},
+	},
+	misc = {
+		force_default_wallpaper = 0,
+		disable_hyprland_logo = true,
+		disable_splash_rendering = true,
+		focus_on_activate = true,
+		enable_anr_dialog = false,
+	},
+	animations = {
+		enabled = true,
+	},
+})
+hl.on("monitor.layout_changed", function()
+	hl.exec_cmd("sleep 2 && awww restore")
+end)

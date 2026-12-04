@@ -1,0 +1,8 @@
+singleton Theme Theme.qml
+singleton OsdData OsdData.qml
+singleton Icons Icons.qml
+singleton SysInfo SysInfo.qml
+singleton Media Media.qml
+singleton Boxes Boxes.qml
+singleton Lockevents Lockevents.qml
+singleton Arcs Arcs.qml
