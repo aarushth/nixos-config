@@ -2,6 +2,6 @@
 {
   services.displayManager.regreet = {
     enable = true;
-    gtk.application_prefer_dark_theme = true;
+    application_prefer_dark_theme = true;
   };
 }
