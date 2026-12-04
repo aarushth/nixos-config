@@ -12,6 +12,10 @@
       url = "github:nix-community/lanzaboote"; # pin to the latest release tag from the README
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    biopass = {
+      url = "github:phucvinh57/biopass";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -28,6 +32,7 @@
           modules = [
             ./hosts/aarushlaptop
             inputs.lanzaboote.nixosModules.lanzaboote
+            inputs.biopass.nixosModules.default
           ];
         };
       };
