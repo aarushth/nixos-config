@@ -4,7 +4,6 @@
     enable = true;
     services = [
       "login"
-      "greetd"
     ];
   };
 }

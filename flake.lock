@@ -33,6 +33,26 @@
         "type": "github"
       }
     },
+    "biopass": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796183482,
+        "narHash": "sha256-dO0HBNFfzWWC3A4diA+GbE0iJahjRpVbgcZ6MFl5tH0=",
+        "owner": "phucvinh57",
+        "repo": "biopass",
+        "rev": "2037204f0a42c3d8078efbe185b2f1524c9e1271",
+        "type": "github"
+      },
+      "original": {
+        "owner": "phucvinh57",
+        "repo": "biopass",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1793836618,
@@ -517,6 +537,7 @@
     },
     "root": {
       "inputs": {
+        "biopass": "biopass",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "lanzaboote": "lanzaboote",
