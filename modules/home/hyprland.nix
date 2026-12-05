@@ -17,4 +17,5 @@
     hyprcursor.enable = true;
   };
   services.hypridle.enable = true;
+  services.hyprpolkitagent.enable = true;
 }

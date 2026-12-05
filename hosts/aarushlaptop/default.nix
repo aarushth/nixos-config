@@ -22,6 +22,8 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  security.polkit.enable = true;
+  security.polkit.enablePkexecWrapper = true;
   networking.hostName = "aarushlaptop";
   networking.networkmanager.enable = true;
 
