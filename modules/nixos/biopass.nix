@@ -5,14 +5,14 @@
     enable = true;
     services = [
       "login"
-      "polkit-1" # face/fingerprint in polkit prompts (e.g. Bitwarden unlock)
+      "polkit-1"
     ];
   };
 
-  # Let polkit's auth helper open the camera for biopass (docs/Polkit.md).
+  security.pam.services.login.rules.auth.biopass.args = [ "authtok" ];
+
   systemd.services."polkit-agent-helper@".serviceConfig = {
     PrivateDevices = false;
-    # biopass 1.x reads config/faces from ~/.config and ~/.local/share
     ProtectHome = "read-only";
     DevicePolicy = "auto";
     DeviceAllow = [
