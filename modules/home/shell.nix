@@ -5,56 +5,6 @@
     enableBashIntegration = true;
     options = [ "--cmd cd" ];
   };
-  programs.yazi = {
-    enable = true;
-    enableBashIntegration = true;
-    settings = {
-      mgr = {
-        sort_by = "natural";
-        show_hidden = true;
-      };
-    };
-    keymap = {
-      mgr.prepend_keymap = [
-        {
-          on = [
-            "g"
-            "c"
-          ];
-          run = "cd ~/nixos-config";
-          desc = "cd to my nix config";
-        }
-        {
-          on = [ "R" ];
-          run = "plugin recycle-bin";
-          desc = "Open Recycle Bin menu";
-        }
-        {
-          on = [ "M" ];
-          run = "plugin mount";
-        }
-        {
-          on = [ "X" ];
-          run = "plugin chmod";
-          desc = "Chmod on selected files";
-        }
-        {
-          on = [ "Q" ];
-          run = "quit";
-          desc = "quit yazi; overrider Q to behave same as q";
-        }
-      ];
-    };
-    plugins = with pkgs.yaziPlugins; {
-
-      chmod.package = chmod;
-      mount.package = mount;
-      recycle-bin = {
-        package = recycle-bin;
-        setup = true;
-      };
-    };
-  };
   programs.fzf.enable = true;
   home.packages = with pkgs; [
     fastfetch

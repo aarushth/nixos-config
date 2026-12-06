@@ -45,8 +45,11 @@
       "networkmanager"
       "audio"
       "video"
+      "uinput"
     ];
   };
+
+  hardware.uinput.enable = true;
 
   system.stateVersion = "26.05";
 

@@ -9,16 +9,9 @@ hl.on("hyprland.start", function()
 		"dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP QT_QPA_PLATFORM QT_QPA_PLATFORMTHEME QT_QUICK_CONTROLS_STYLE"
 	)
 
-	hl.exec_cmd("drivedeck --tray")
-	-- hl.exec_cmd("flatpak run com.bitwarden.desktop")
-	--desktop portal for screenshare
+	-- hl.exec_cmd("drivedeck --tray")
 	hl.exec_cmd("systemctl --user start hyprland-session.target")
 
-	-- clipoard history
-	hl.exec_cmd("clipse -listen")
-
-	hl.exec_cmd("hypridle")
-	-- hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	hl.exec_cmd("hyprmoncfgd")
 end)
 
