@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   programs.zoxide = {
     enable = true;
@@ -66,8 +66,13 @@
   ];
   programs.bash = {
     enable = true;
+    initExtra = lib.mkAfter ''
+      if [[ -n $LAUNCH_YAZI ]]; then
+          unset LAUNCH_YAZI
+          y
+      fi
+    '';
     bashrcExtra = ''
-              
       claude() {
         local rc
         if [ -n "$KITTY_LISTEN_ON" ]; then

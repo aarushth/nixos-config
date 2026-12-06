@@ -58,8 +58,8 @@ hl.bind(MainMod .. " + F", hl.dsp.window.fullscreen_state({ action = "toggle", i
 hl.bind(MainMod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(MainMod .. " + P", hl.dsp.layout("togglesplit"))
 hl.bind(MainMod .. " + S", hl.dsp.exec_cmd(Lock))
--- hl.bind("ALT + f4", hl.dsp.window.close())
 hl.bind(MainMod .. " + C", hl.dsp.window.close())
+hl.bind(MainMod .. " + E", hl.dsp.exec_cmd("env LAUNCH_YAZI=1 " .. Terminal))
 
 hl.bind(MainMod .. " + W", function()
 	hl.exec_cmd(WallpaperSwitcher)
