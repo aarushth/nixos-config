@@ -71,8 +71,21 @@
           unset LAUNCH_YAZI
           y
       fi
+
     '';
     bashrcExtra = ''
+
+      function homeswitch() {
+        cd ~/nixos-config
+        git add -A
+        home-manager switch --flake .#aarushth@aarushlaptop
+      } 
+
+      function nixosswitch() {
+        cd ~/nixos-config
+        git add -A
+        sudo nixos-rebuild switch --flake .#aarushlaptop
+      } 
       claude() {
         local rc
         if [ -n "$KITTY_LISTEN_ON" ]; then
@@ -85,7 +98,6 @@
         [ -n "$KITTY_LISTEN_ON" ] && kitten @ set-window-title 2>/dev/null
         return $rc
       }
-
 
 
       C1="#4B09F5"
