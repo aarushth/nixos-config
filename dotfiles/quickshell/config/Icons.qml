@@ -33,13 +33,13 @@ QtObject {
         }
         return classIcon === "" ? (titleIcon === "" ? undefined : titleIcon) : classIcon;
     }
-    readonly property var preferClassNames: ["FIREFOX", "COM.VISUALSTUDIO.CODEOSS"]
+    readonly property var preferClassNames: ["FIREFOX", "VSCODIUM"]
     readonly property var preferTitles: ["STEAM_PROTON", "KITTY"]
     readonly property var classIconsMap: new Map([
         //apps
         ["FIREFOX", "󰈹"], ["SPOTATUI", ""], ["WARP-TASKBAR", ""], ["SATTY", "󱇣"], ["DRIVEDECK", "󰏊"], ["COM.OBSPROJECT.STUDIO", "󰄄"], ["MPV", ""], ["BITWARDEN", "󰞀"], ["ORG.KDE.KDENLIVE", "󱄢"], ["ORG.INKSCAPE.INKSCAPE", ""],
         //coding
-        ["KITTY", ""], ["COM.VISUALSTUDIO.CODEOSS", ""], ["SUN-TOOLS-JCONSOLE-JCONSOLE", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["KICAD", ""], ["GLSLVIEWER", "󰋁"], ["MMS", "󱇷"], ["TOUCHDESIGNER", ""],
+        ["KITTY", ""], ["VSCODIUM", ""], ["SUN-TOOLS-JCONSOLE-JCONSOLE", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["KICAD", ""], ["GLSLVIEWER", "󰋁"], ["MMS", "󱇷"], ["TOUCHDESIGNER", ""],
         // email
         ["NET.THUNDERBIRD.THUNDERBIRD", ""], ["ZOHO MAIL - DESKTOP", ""],
         // messaging
