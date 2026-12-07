@@ -11,9 +11,11 @@
   home.packages = with pkgs; [
     grim
     slurp
+    satty
     awww
     hyprshutdown
     hyprmoncfg
+
   ];
   home.pointerCursor = {
     enable = true;

@@ -82,7 +82,7 @@ hl.bind("XF86SelectiveScreenshot", hl.dsp.exec_cmd(SelectiveScreenshot))
 hl.bind("XF86Launch5", hl.dsp.exec_cmd(SelectiveScreenshot))
 hl.bind("Print", hl.dsp.exec_cmd(Screenshot))
 
-hl.bind("SUPER + SHIFT + F23", hl.dsp.exec_cmd("pkill wl-kbptr || wl-kbptr click"))
+hl.bind("SUPER + SHIFT + code:201", hl.dsp.exec_cmd("pkill -x wl-kbptr || wl-kbptr"))
 hl.bind("CTRL + SPACE", hl.dsp.exec_cmd("wlrctl pointer click left"))
 hl.bind("ALT + SPACE", hl.dsp.exec_cmd("wlrctl pointer click right"))
 

@@ -37,9 +37,9 @@ QtObject {
     readonly property var preferTitles: ["STEAM_PROTON", "KITTY"]
     readonly property var classIconsMap: new Map([
         //apps
-        ["FIREFOX", "󰈹"], ["SPOTATUI", ""], ["WARP-TASKBAR", ""], ["SATTY", "󱇣"], ["DRIVEDECK", "󰏊"], ["COM.OBSPROJECT.STUDIO", "󰄄"], ["MPV", ""], ["BITWARDEN", "󰞀"], ["ORG.KDE.KDENLIVE", "󱄢"], ["ORG.INKSCAPE.INKSCAPE", ""],
+        ["FIREFOX", "󰈹"], ["SPOTATUI", ""], ["WARP-TASKBAR", ""], ["SATTY", "󱇣"], ["DRIVEDECK", "󰏊"], ["COM.OBSPROJECT.STUDIO", "󰄄"], ["MPV", ""], ["BITWARDEN", "󰞀"],
         //coding
-        ["KITTY", ""], ["VSCODIUM", ""], ["SUN-TOOLS-JCONSOLE-JCONSOLE", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["KICAD", ""], ["GLSLVIEWER", "󰋁"], ["MMS", "󱇷"], ["TOUCHDESIGNER", ""],
+        ["KITTY", ""], ["VSCODIUM", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["MMS", "󱇷"], ["TOUCHDESIGNER", ""],
         // email
         ["THUNDERBIRD", ""], ["ZOHO MAIL - DESKTOP", ""],
         // messaging
@@ -49,7 +49,7 @@ QtObject {
         //games
         ["ALEPHONE", gameIcon], ["HADES", gameIcon], ["CLASSIC MARATHON", gameIcon], ["WATCH_DOGS", gameIcon], ["GAMESCOPE", gameIcon], ["BATMAN ARKHAM ASYLUM GOTY EDITION", gameIcon], ["MINECRAFT", "󰍳"], ["ORG.PRISMLAUNCHER.PRISMLAUNCHER", ""], ["STEAM", "󰓓"], ["THESEUS", ""],
         //system apps
-        ["WL-KBPTR", ""], ["QUICKSHELL-WALLPAPER-PICKER", "󰸉"], ["ZOOM", ""], ["ORG.FEDORAPROJECT.MEDIAWRITER", "󱊟"], ["HYPRPOLKITAGENT", "󰌾"], ["ORG.KDE.KDECONNECT", ""], ["BIOPASS", "󰌾"], ["KRDC", "󰌘"], ["KDE PARTITION MANAGER", ""], ["NIXOS MANUAL", ""]])
+        ["WL-KBPTR", ""], ["QUICKSHELL-WALLPAPER-PICKER", "󰸉"], ["ZOOM", ""], ["HYPRPOLKITAGENT", "󰌾"], ["BIOPASS", "󰌾"], ["KDE PARTITION MANAGER", ""], ["NIXOS MANUAL", ""]])
     readonly property var brightnessIcons: ["󰹐", "󱩎", "󱩏", "󱩐", "󱩑", "󱩒", "󱩓", "󱩔", "󱩕", "󱩖", "󰛨"]
     readonly property string volumeOff: "󰖁"
     readonly property string volumeLow: "󰕿"

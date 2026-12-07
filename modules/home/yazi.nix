@@ -9,6 +9,10 @@
     env = TERMCMD=kitty --class float -o background_opacity=1.0
   '';
 
+  home.packages = with pkgs; [
+    trash-cli
+    mpv
+  ];
   programs.yazi = {
     enable = true;
     enableBashIntegration = true;

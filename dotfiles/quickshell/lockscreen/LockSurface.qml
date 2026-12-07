@@ -16,8 +16,6 @@ Item {
     required property int timer
     required property bool resetTimerRunning
 
-    // Don't assign invert/displayText here: they're bound from Lockscreen.qml,
-    // and assigning would break the binding. "VERIFYING" comes from context.verifying.
     readonly property bool verifying: context.verifying
     readonly property string shownText: verifying ? "VERIFYING" : displayText
 

@@ -12,7 +12,6 @@
     unzip
     wl-clipboard
     claude-code
-    trash-cli
   ];
   programs.bash = {
     enable = true;
