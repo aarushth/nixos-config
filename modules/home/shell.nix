@@ -29,12 +29,14 @@
         cd ~/nixos-config
         git add -A
         home-manager switch --flake .#aarushth@aarushlaptop
+        systemctl --user restart hyprpolkitagent
       } 
 
       function nixosswitch() {
         cd ~/nixos-config
         git add -A
         sudo nixos-rebuild switch --flake .#aarushlaptop
+        systemctl --user restart hyprpolkitagent
       } 
       claude() {
         local rc

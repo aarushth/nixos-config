@@ -1,4 +1,10 @@
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 let
   loginAuth = config.security.pam.services.login.rules.auth;
   pamPermit = "${config.security.pam.package}/lib/security/pam_permit.so";
@@ -48,14 +54,17 @@ in
     };
   };
 
-  systemd.services."polkit-agent-helper@".serviceConfig = {
-    PrivateDevices = false;
-    DevicePolicy = "auto";
-    DeviceAllow = [
-      "char-video4linux rw"
-      "char-media rw"
-      "char-drm rw"
-      "/dev/uinput rw"
-    ];
+  systemd = {
+    tmpfiles.rules = [ "a+ /var/lib/biopass/users - - - - u:aarushth:r-x" ];
+    services."polkit-agent-helper@".serviceConfig = {
+      PrivateDevices = false;
+      DevicePolicy = "auto";
+      DeviceAllow = [
+        "char-video4linux rw"
+        "char-media rw"
+        "char-drm rw"
+        "/dev/uinput rw"
+      ];
+    };
   };
 }
