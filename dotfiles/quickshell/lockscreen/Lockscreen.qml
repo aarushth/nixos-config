@@ -19,9 +19,9 @@ ShellRoot {
         repeat: false
         onTriggered: {
             invert = false;
-            if (lockContext.message === "Biopass: place your finger on the fingerprint reader") {
+            if (lockContext.message === "Touch the fingerprint sensor") {
                 displayText = "SCAN 󰈷 FINGERPRINT";
-            } else if (lockContext.message === "Biopass: looking for your face...") {
+            } else if (lockContext.message === "Looking for you...") {
                 displayText = "SCAN  FACE";
             } else if (lockContext.message === "Password: ") {
                 displayText = "";
@@ -39,10 +39,10 @@ ShellRoot {
 
         function onMessageChanged() {
             switch (lockContext.message) {
-            case "Biopass: place your finger on the fingerprint reader":
+            case "Touch the fingerprint sensor":
                 displayText = "SCAN 󰈷 FINGERPRINT";
                 break;
-            case "Biopass: looking for your face...":
+            case "Looking for you...":
                 displayText = "SCAN  FACE";
                 break;
             case "Failed to authenticate.":

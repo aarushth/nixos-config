@@ -2,6 +2,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./eduroam.nix
     ../../modules/nixos
   ];
 
@@ -26,12 +27,6 @@
   security.polkit.enablePkexecWrapper = true;
   networking.hostName = "aarushlaptop";
   networking.networkmanager.enable = true;
-
-  # eduroam EAP-TLS certs live here (copied from ~/.joinnow by hand; keys stay out of the Nix store).
-  # wpa_supplicant's sandbox (ProtectHome) can't read /home, so the certs must be outside it.
-  systemd.tmpfiles.rules = [
-    "d /etc/eduroam 0750 root wpa_supplicant -"
-  ];
 
   time.timeZone = "America/Los_Angeles";
   nixpkgs.config.allowUnfree = true;
