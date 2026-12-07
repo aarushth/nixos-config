@@ -63,7 +63,7 @@ ColumnLayout {
         return Math.ceil(w / root.boxSize) * root.boxSize;
     }
 
-    width: Math.max(roundUp(wifiText.implicitWidth), roundUp(bluetoothText.implicitWidth), roundUp(ipText.implicitWidth)) + root.boxSize * 2
+    width: Math.max(roundUp(wifiText.implicitWidth), roundUp(bluetoothText.implicitWidth), roundUp(ipText.implicitWidth), roundUp(batteryText.implicitWidth)) + root.boxSize * 2
 
     property int cols: width / root.boxSize
 
@@ -76,7 +76,7 @@ ColumnLayout {
             id: bluetoothMouse
             anchors.fill: parent
             hoverEnabled: true
-            onClicked: DesktopEntries.heuristicLookup("bluetui").execute()
+            onClicked: Quickshell.execDetached(["kitty", "--class", "float", "-o", "background_opacity=1.0", "bluetui"])
         }
 
         Text {
@@ -172,7 +172,7 @@ ColumnLayout {
             id: wifiMouse
             anchors.fill: parent
             hoverEnabled: true
-            onClicked: DesktopEntries.heuristicLookup("wifitui").execute()
+            onClicked: Quickshell.execDetached(["kitty", "--class", "float", "-o", "background_opacity=1.0", "nmtui"])
         }
 
         Text {

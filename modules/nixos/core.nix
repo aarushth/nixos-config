@@ -22,6 +22,7 @@
     wget
     openssl
     brightnessctl
+    bluetui
   ];
 
   hardware.bluetooth = {

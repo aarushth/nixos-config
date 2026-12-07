@@ -41,7 +41,7 @@ QtObject {
         //coding
         ["KITTY", ""], ["VSCODIUM", ""], ["SUN-TOOLS-JCONSOLE-JCONSOLE", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["KICAD", ""], ["GLSLVIEWER", "󰋁"], ["MMS", "󱇷"], ["TOUCHDESIGNER", ""],
         // email
-        ["NET.THUNDERBIRD.THUNDERBIRD", ""], ["ZOHO MAIL - DESKTOP", ""],
+        ["THUNDERBIRD", ""], ["ZOHO MAIL - DESKTOP", ""],
         // messaging
         ["ZAPFAST", ""], ["ORG.KDE.KDECONNECT.SMS", "󰵅"], ["DISCORD", ""], ["SLACK", ""],
         //tui
