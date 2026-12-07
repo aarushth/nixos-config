@@ -36,7 +36,6 @@ in
       ExecStart = "${lib.getExe onedrive-tray} --silent-fail --onedrive-path ${lib.getExe config.programs.onedrive.package}";
       Restart = "on-failure";
       RestartSec = 7;
-      # exit 1 = no tray found yet (bar still starting), so keep retrying
       RestartPreventExitStatus = 3;
       TimeoutStopSec = 90;
     };

@@ -43,11 +43,11 @@ QtObject {
         // email
         ["THUNDERBIRD", ""], ["ZOHO MAIL - DESKTOP", ""],
         // messaging
-        ["ZAPFAST", ""], ["ORG.KDE.KDECONNECT.SMS", "󰵅"], ["DISCORD", ""], ["SLACK", ""],
+        ["ZAPFAST", ""], ["DISCORD", ""],
         //tui
         ["BTOP", ""], ["NMTUI", ""], ["BLUETUI", "󰂯"], ["YAZI", ""], ["CLAUDE", ""], ["CLIPSE", ""], ["HYPRMONCFG", "󰍺"],
         //games
-        ["ALEPHONE", gameIcon], ["HADES", gameIcon], ["CLASSIC MARATHON", gameIcon], ["WATCH_DOGS", gameIcon], ["GAMESCOPE", gameIcon], ["BATMAN ARKHAM ASYLUM GOTY EDITION", gameIcon], ["MINECRAFT", "󰍳"], ["ORG.PRISMLAUNCHER.PRISMLAUNCHER", ""], ["STEAM", "󰓓"], ["THESEUS", ""],
+        ["ALEPHONE", gameIcon], ["HADES", gameIcon], ["CLASSIC MARATHON", gameIcon], ["WATCH_DOGS", gameIcon], ["GAMESCOPE", gameIcon], ["BATMAN ARKHAM ASYLUM GOTY EDITION", gameIcon], ["MINECRAFT", "󰍳"], ["ORG.PRISMLAUNCHER.PRISMLAUNCHER", ""], ["STEAM", "󰓓"],
         //system apps
         ["WL-KBPTR", ""], ["QUICKSHELL-WALLPAPER-PICKER", "󰸉"], ["ZOOM", ""], ["HYPRPOLKITAGENT", "󰌾"], ["BIOPASS", "󰌾"], ["KDE PARTITION MANAGER", ""], ["NIXOS MANUAL", ""]])
     readonly property var brightnessIcons: ["󰹐", "󱩎", "󱩏", "󱩐", "󱩑", "󱩒", "󱩓", "󱩔", "󱩕", "󱩖", "󰛨"]

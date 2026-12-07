@@ -203,4 +203,27 @@ in
   home.packages = with pkgs; [
     zoho-mail-desktop
   ];
+
+  # Carried over from the old hand-written ~/.config/mimeapps.list (now managed
+  # by xdg.mimeApps). The userapp-*.desktop files are ones Thunderbird wrote
+  # itself into ~/.local/share/applications.
+  xdg.mimeApps =
+    let
+      mail = "userapp-Thunderbird-R8Z9Z3.desktop";
+      calendar = "userapp-Thunderbird-HVXA03.desktop";
+      assoc = {
+        "x-scheme-handler/mailto" = mail;
+        "x-scheme-handler/mid" = mail;
+        "message/rfc822" = mail;
+        "x-scheme-handler/webcal" = calendar;
+        "x-scheme-handler/webcals" = calendar;
+        "text/calendar" = calendar;
+        "application/x-extension-ics" = calendar;
+        "x-scheme-handler/net.thunderbird" = "userapp-Thunderbird-V6Z6Z3.desktop";
+      };
+    in
+    {
+      defaultApplications = assoc;
+      associations.added = assoc;
+    };
 }

@@ -1,5 +1,21 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
+  # Open folders (xdg-open, "Show in folder", onedrive tray, ...) in yazi
+  # inside kitty instead of VSCodium.
+  xdg.desktopEntries.yazi-kitty = {
+    name = "Yazi";
+    genericName = "File Manager";
+    exec = "${config.programs.kitty.package}/bin/kitty ${config.programs.yazi.package}/bin/yazi %f";
+    icon = "yazi";
+    terminal = false;
+    noDisplay = true; # launcher already has its own entry
+    mimeType = [ "inode/directory" ];
+  };
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications."inode/directory" = "yazi-kitty.desktop";
+  };
+
   # uses the yazi-wrapper.sh bundled with the package; only the terminal is customised
   xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
     [filechooser]

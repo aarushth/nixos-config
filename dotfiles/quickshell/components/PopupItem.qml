@@ -10,6 +10,8 @@ Rectangle {
     property string text: ""
     property string icon: ""
     property bool hoverEnabled: true
+    // Enter on this item shouldn't close the menu (e.g. it opens a submenu)
+    property bool keepsOpen: false
     signal clicked
     property bool isSeparator: false
     implicitWidth: label.contentWidth + iconBox.width + 20

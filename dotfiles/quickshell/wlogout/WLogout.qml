@@ -22,17 +22,17 @@ Scope {
             icon: ""
         },
         LogoutButton {
-            command: "hyprshutdown"
+            command: "systemd-run --user --scope --collect hyprshutdown"
             text: "Logout"
             icon: "󰍃"
         },
         LogoutButton {
-            command: "hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0'"
+            command: "systemd-run --user --scope --collect hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0'"
             text: "Shutdown"
             icon: ""
         },
         LogoutButton {
-            command: "hyprshutdown -t 'Restarting...' --post-cmd 'reboot'"
+            command: "systemd-run --user --scope --collect hyprshutdown -t 'Restarting...' --post-cmd 'reboot'"
             text: "Reboot"
             icon: "󰑐"
         }

@@ -25,8 +25,46 @@ Rectangle {
         columnSpacing: 0
         flow: GridLayout.TopToBottom
         Layout.preferredHeight: parent.height
+        // Submenu navigation: the popup shows one menu level at a time.
+        // Each level gets its own QsMenuOpener because an opener releases its
+        // previous menu when re-pointed, and for tray (DBus) menus releasing a
+        // menu deletes its children, including the submenu being entered.
+        // Keeping every level on the path open avoids that. Three levels
+        // (top + two submenus) covers any real tray menu.
         QsMenuOpener {
             id: menuOpener
+        }
+        QsMenuOpener {
+            id: subOpener1
+        }
+        QsMenuOpener {
+            id: subOpener2
+        }
+        readonly property var openers: [menuOpener, subOpener1, subOpener2]
+        property var rootMenu: null
+        property int depth: 0 // 0 = top level
+        readonly property var currentOpener: openers[depth]
+        function openMenu(menu) {
+            // release deepest first so parents outlive their children
+            subOpener2.menu = null;
+            subOpener1.menu = null;
+            depth = 0;
+            rootMenu = menu;
+            menuOpener.menu = menu;
+        }
+        function enterSubmenu(entry) {
+            if (depth + 1 >= openers.length)
+                return;
+            openers[depth + 1].menu = entry;
+            depth = depth + 1;
+            Qt.callLater(popupRoot.selectByDefault);
+        }
+        function leaveSubmenu() {
+            if (depth === 0)
+                return;
+            depth = depth - 1;
+            openers[depth + 1].menu = null;
+            Qt.callLater(popupRoot.selectByDefault);
         }
         HyprlandFocusGrab {
             id: grab
@@ -42,6 +80,9 @@ Rectangle {
             onVisibleChanged: {
                 if (visible) {
                     popupRoot.selectByDefault();
+                } else if (gridOuter.depth > 0) {
+                    // reopen at the top level next time
+                    gridOuter.openMenu(gridOuter.rootMenu);
                 }
             }
             anchor {
@@ -53,8 +94,21 @@ Rectangle {
             PopupMenu {
                 id: popupRoot
                 onDismiss: popup.visible = false
+                PopupItem {
+                    visible: gridOuter.depth > 0
+                    hoverEnabled: visible
+                    keepsOpen: true
+                    text: "‹  Back"
+                    onClicked: gridOuter.leaveSubmenu()
+                    Layout.fillWidth: true
+                }
+                PopupItem {
+                    visible: gridOuter.depth > 0
+                    isSeparator: true
+                    Layout.fillWidth: true
+                }
                 Repeater {
-                    model: menuOpener.children
+                    model: gridOuter.currentOpener.children
                     delegate: PopupItem {
                         required property int index
                         required property var modelData
@@ -62,8 +116,20 @@ Rectangle {
                         emphasized: modelData.enabled
                         hoverEnabled: modelData.enabled
                         icon: modelData.icon
-                        text: modelData.text
-                        onClicked: modelData.triggered()
+                        // tick for checked checkbox/radio entries, arrow for submenus
+                        text: (modelData.buttonType !== QsMenuButtonType.None
+                                ? (modelData.checkState === Qt.Checked ? "✓  " : "    ") : "")
+                            + modelData.text
+                            + (modelData.hasChildren ? "  ›" : "")
+                        keepsOpen: modelData.hasChildren
+                        onClicked: {
+                            if (modelData.hasChildren) {
+                                gridOuter.enterSubmenu(modelData);
+                            } else {
+                                modelData.triggered();
+                                popup.visible = false;
+                            }
+                        }
                         Layout.fillWidth: true
                     }
                 }
@@ -113,8 +179,8 @@ Rectangle {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: mouse => {
                         if (mouse.button === Qt.RightButton) {
-                            if (menuOpener.menu != modelData.menu) {
-                                menuOpener.menu = modelData.menu;
+                            if (gridOuter.rootMenu != modelData.menu) {
+                                gridOuter.openMenu(modelData.menu);
                                 popup.visible = true;
                             } else {
                                 popup.visible = !popup.visible;

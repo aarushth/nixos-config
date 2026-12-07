@@ -1,18 +1,18 @@
 import QtQuick
 import Quickshell.Io
+import Quickshell
 
 QtObject {
-	required property string command
-	required property string text
-	required property string icon
+    id: button
+    required property string command
+    required property string text
+    required property string icon
 
-	id: button
+    readonly property var process: Process {
+        command: ["sh", "-c", button.command]
+    }
 
-	readonly property var process: Process {
-		command: ["sh", "-c", button.command]
-	}
-
-	function exec() {
-		process.startDetached();
-	}
+    function exec() {
+        process.startDetached();
+    }
 }

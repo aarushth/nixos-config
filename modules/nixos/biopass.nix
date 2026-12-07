@@ -13,8 +13,6 @@ in
   services.fprintd.enable = true;
   programs.biopass = {
     enable = true;
-    # Upstream's flake still packages 1.6.0; its module already targets 2.x.
-    # Drop this once nix/package.nix upstream is bumped.
     package = (pkgs.callPackage "${inputs.biopass}/nix/package.nix" { }).overrideAttrs (old: rec {
       version = "2.0.0";
       src = pkgs.fetchurl {
@@ -27,11 +25,6 @@ in
       "polkit-1"
     ];
   };
-
-  # Mirrors Fedora, where biopass sits in a substack so pam_oo7's auth line
-  # still runs after a match and stashes the password biopass hands over:
-  #   biopass  match -> skip 1 -> oo7-biopass (stash) -> biopass-done (succeed)
-  #            no match -> biopass-skip jumps 2 -> normal password rules
   security.pam.services.login.rules.auth = {
     biopass = {
       control = lib.mkForce "[success=1 default=ignore]";
@@ -55,7 +48,7 @@ in
   };
 
   systemd = {
-    tmpfiles.rules = [ "a+ /var/lib/biopass/users - - - - u:aarushth:r-x" ];
+    tmpfiles.rules = [ "z /var/lib/biopass/users 0755 root root -" ];
     services."polkit-agent-helper@".serviceConfig = {
       PrivateDevices = false;
       DevicePolicy = "auto";

@@ -30,8 +30,10 @@ Item {
         } else if (event.key == Qt.Key_Up || event.key == Qt.Key_W) {
             moveUp();
         } else if (event.key == Qt.Key_Return) {
-            entries()[selectedIndex].clicked();
-            root.dismiss();
+            const item = entries()[selectedIndex];
+            item.clicked();
+            if (!item.keepsOpen)
+                root.dismiss();
         } else {
             root.dismiss();
         }
