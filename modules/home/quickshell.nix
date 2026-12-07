@@ -35,7 +35,12 @@ in
   programs.quickshell = {
     enable = true;
     package = quickshell;
+    # Started by graphical-session.target (via hyprland-session.target).
+    systemd.enable = true;
   };
+  # Stop with the session on logout (the HM unit only sets After/WantedBy).
+  systemd.user.services.quickshell.Unit.PartOf = [ "graphical-session.target" ];
+  home.sessionVariables.QS_ICON_THEME = "AdwaitaLegacy";
 
   xdg.configFile."quickshell".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/quickshell";

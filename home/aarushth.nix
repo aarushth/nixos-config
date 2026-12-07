@@ -15,7 +15,6 @@
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";
   };
-  # Optional: explicit GTK dark theme fallback for older/non-portal apps
   gtk = {
     enable = true;
     theme = {
@@ -24,4 +23,14 @@
     };
   };
 
+  qt = {
+    enable = true;
+    platformTheme.name = "xdgdesktopportal";
+    style.name = "adwaita-dark";
+  };
+  home.sessionVariables = {
+    GTK_THEME = "Adwaita:dark";
+    QT_QPA_PLATFORM = "wayland;xcb";
+    QT_QUICK_CONTROLS_STYLE = "org.kde.desktop";
+  };
 }

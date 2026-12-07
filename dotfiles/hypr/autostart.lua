@@ -1,18 +1,17 @@
 -------------------
 ---- AUTOSTART ----
 -------------------
+-- quickshell, awww-daemon and hyprmoncfgd are systemd user services (see
+-- modules/home/{quickshell,hyprland}.nix) started by hyprland-session.target.
+-- Push the full session environment to systemd/D-Bus first, in the same
+-- command, so those services see WAYLAND_DISPLAY, PATH, QT_*, etc.
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("awww-daemon --no-cache")
-	hl.exec_cmd("qs")
 	hl.exec_cmd(
-		"dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP QT_QPA_PLATFORM QT_QPA_PLATFORMTHEME QT_QUICK_CONTROLS_STYLE"
+		"dbus-update-activation-environment --systemd --all && systemctl --user start hyprland-session.target"
 	)
 
 	-- hl.exec_cmd("drivedeck --tray")
-	hl.exec_cmd("systemctl --user start hyprland-session.target")
-
-	hl.exec_cmd("hyprmoncfgd")
 end)
 
 hl.on("hyprland.shutdown", function()

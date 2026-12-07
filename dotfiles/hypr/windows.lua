@@ -82,7 +82,7 @@ hl.window_rule({
 })
 for _, className in ipairs({
 	"float",
-	"OneDriveGUI",
+	"onedrive_tray",
 	"com.gabm.satty",
 	"warp-taskbar",
 	"hyprland-share-picker",

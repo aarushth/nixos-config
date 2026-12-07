@@ -199,4 +199,8 @@ in
       };
     };
   };
+
+  home.packages = with pkgs; [
+    zoho-mail-desktop
+  ];
 }
