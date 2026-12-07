@@ -10,10 +10,10 @@
   };
   nix.gc = {
     automatic = true;
-    dates = "weekly";
+    dates = "daily";
     options = "--delete-older-than 3d";
   };
-
+  nix.optimise.automatic = true;
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
