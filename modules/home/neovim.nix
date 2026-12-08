@@ -17,6 +17,7 @@
     ripgrep
     fd
     lua-language-server
+    librsvg
   ];
   home.sessionVariables.EDITOR = "nvim";
   xdg.configFile."nvim".source =
