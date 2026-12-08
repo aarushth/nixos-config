@@ -248,7 +248,7 @@ Item {
             if (root.player != undefined) {
                 process.startDetached();
             } else {
-                DesktopEntries.byId("spotatui").execute();
+                Quickshell.execDetached(["kitty", "-e", "spotatui"]);
             }
         }
     }
