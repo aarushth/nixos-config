@@ -1,3 +1,10 @@
+local hyprexpo_so = os.getenv("HOME") .. "/.local/share/hypr/plugins/hyprexpo.so"
+local hyprexpo_file = io.open(hyprexpo_so, "r")
+if hyprexpo_file then
+	hyprexpo_file:close()
+	hl.plugin.load(hyprexpo_so)
+end
+
 if hl.plugin.hyprexpo ~= nil then
 	hl.config({
 		plugin = {

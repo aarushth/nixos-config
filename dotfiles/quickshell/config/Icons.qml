@@ -39,7 +39,7 @@ QtObject {
         //apps
         ["FIREFOX", "󰈹"], ["SPOTATUI", ""], ["WARP-TASKBAR", ""], ["SATTY", "󱇣"], ["ONEDRIVE_TRAY", "󰏊"], ["COM.OBSPROJECT.STUDIO", "󰄄"], ["MPV", ""], ["BITWARDEN", "󰞀"],
         //coding
-        ["KITTY", ""], ["VSCODIUM", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["MMS", "󱇷"], ["TOUCHDESIGNER", ""],
+        ["KITTY", ""], ["VSCODIUM", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["MMS", "󱇷"],
         // email
         ["THUNDERBIRD", ""], ["ZOHO MAIL - DESKTOP", ""],
         // messaging

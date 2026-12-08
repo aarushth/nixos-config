@@ -8,6 +8,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hyprland.url = "github:hyprwm/Hyprland";
+    hyprexpo = {
+      url = "github:aarushth/hyprexpo";
+      inputs.hyprland.follows = "hyprland";
+    };
     lanzaboote = {
       url = "github:nix-community/lanzaboote"; # pin to the latest release tag from the README
       inputs.nixpkgs.follows = "nixpkgs";
