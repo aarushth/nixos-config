@@ -8,7 +8,10 @@ let
 
   sync = pkgs.writeShellApplication {
     name = "eduroam-cert-sync";
-    runtimeInputs = with pkgs; [ coreutils networkmanager ];
+    runtimeInputs = with pkgs; [
+      coreutils
+      networkmanager
+    ];
     text = ''
       # JoinNow writes the .crt and .p12 back to back; let it finish.
       sleep 3
@@ -45,6 +48,13 @@ let
   };
 in
 {
+
+  environment.systemPackages = with pkgs; [
+    (pkgs.python314.withPackages (ps: [
+
+      ps.dbus-python
+    ]))
+  ];
   systemd.tmpfiles.rules = [
     "d ${dest} 0750 root wpa_supplicant -"
   ];

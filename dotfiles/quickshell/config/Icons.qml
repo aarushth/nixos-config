@@ -45,7 +45,7 @@ QtObject {
         // messaging
         ["ZAPFAST", ""], ["DISCORD", ""],
         //tui
-        ["BTOP", ""], ["NMTUI", ""], ["BLUETUI", "󰂯"], ["YAZI", ""], ["CLAUDE", ""], ["CLIPSE", ""], ["HYPRMONCFG", "󰍺"], ["JOPLIN", ""],
+        ["BTOP", ""], ["NMTUI", ""], ["BLUETUI", "󰂯"], ["YAZI", ""], ["CLAUDE", ""], ["CLIPSE", ""], ["HYPRMONCFG", "󰍺"], ["JOPLIN", ""], ["GDU", "󰋊"],
         //games
         ["ALEPHONE", gameIcon], ["HADES", gameIcon], ["CLASSIC MARATHON", gameIcon], ["WATCH_DOGS", gameIcon], ["GAMESCOPE", gameIcon], ["BATMAN ARKHAM ASYLUM GOTY EDITION", gameIcon], ["MINECRAFT", "󰍳"], ["ORG.PRISMLAUNCHER.PRISMLAUNCHER", ""], ["STEAM", "󰓓"],
         //system apps

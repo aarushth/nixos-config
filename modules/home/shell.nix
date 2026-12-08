@@ -13,6 +13,8 @@
     wl-clipboard
     claude-code
   ];
+
+  xdg.mimeApps.defaultApplications."x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
   programs.bash = {
     enable = true;
     initExtra = lib.mkAfter ''

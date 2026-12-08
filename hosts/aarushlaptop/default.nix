@@ -2,7 +2,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./eduroam.nix
     ../../modules/nixos
   ];
 
