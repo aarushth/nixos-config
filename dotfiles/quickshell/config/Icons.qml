@@ -37,9 +37,9 @@ QtObject {
     readonly property var preferTitles: ["STEAM_PROTON", "KITTY"]
     readonly property var classIconsMap: new Map([
         //apps
-        ["FIREFOX", "󰈹"], ["SPOTATUI", ""], ["WARP-TASKBAR", ""], ["SATTY", "󱇣"], ["ONEDRIVE_TRAY", "󰏊"], ["COM.OBSPROJECT.STUDIO", "󰄄"], ["MPV", ""], ["BITWARDEN", "󰞀"],
+        ["FIREFOX", "󰈹"], ["SPOTATUI", ""], ["WARP-TASKBAR", ""], ["SATTY", "󱇣"], ["ONEDRIVE_TRAY", "󰏊"], ["COM.OBSPROJECT.STUDIO", "󰄄"], ["MPV", ""], ["BITWARDEN", "󰞀"], ["ZOOM", ""],
         //coding
-        ["KITTY", ""], ["VSCODIUM", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["MMS", "󱇷"],
+        ["KITTY", ""], ["VSCODIUM", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["MMS", "󱇷"], ["JETBRAINS-STUDIO", "󰀴"],
         // email
         ["THUNDERBIRD", ""], ["ZOHO MAIL - DESKTOP", ""],
         // messaging
@@ -49,7 +49,7 @@ QtObject {
         //games
         ["ALEPHONE", gameIcon], ["HADES", gameIcon], ["CLASSIC MARATHON", gameIcon], ["WATCH_DOGS", gameIcon], ["GAMESCOPE", gameIcon], ["BATMAN ARKHAM ASYLUM GOTY EDITION", gameIcon], ["MINECRAFT", "󰍳"], ["ORG.PRISMLAUNCHER.PRISMLAUNCHER", ""], ["STEAM", "󰓓"],
         //system apps
-        ["WL-KBPTR", ""], ["QUICKSHELL-WALLPAPER-PICKER", "󰸉"], ["ZOOM", ""], ["HYPRPOLKITAGENT", "󰌾"], ["BIOPASS", "󰌾"], ["KDE PARTITION MANAGER", ""], ["NIXOS MANUAL", ""]])
+        ["WL-KBPTR", ""], ["QUICKSHELL-WALLPAPER-PICKER", "󰸉"], ["HYPRPOLKITAGENT", "󰌾"], ["BIOPASS", "󰌾"], ["KDE PARTITION MANAGER", ""], ["NIXOS MANUAL", ""], ["MANAGE PRINTING", "󰐪"]])
     readonly property var brightnessIcons: ["󰹐", "󱩎", "󱩏", "󱩐", "󱩑", "󱩒", "󱩓", "󱩔", "󱩕", "󱩖", "󰛨"]
     readonly property string volumeOff: "󰖁"
     readonly property string volumeLow: "󰕿"

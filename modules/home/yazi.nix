@@ -16,7 +16,6 @@
     defaultApplications."inode/directory" = "yazi-kitty.desktop";
   };
 
-  # uses the yazi-wrapper.sh bundled with the package; only the terminal is customised
   xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
     [filechooser]
     default_dir = $HOME
@@ -27,16 +26,82 @@
 
   home.packages = with pkgs; [
     trash-cli
-    mpv
+    meowpdf
+  ];
+  programs.mpv.enable = true;
+  nixpkgs.overlays = [
+    (final: prev: {
+      mpv-unwrapped = prev.mpv-unwrapped.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ../../patches/mpv-kitty-alpha.patch ];
+      });
+    })
   ];
   programs.yazi = {
     enable = true;
     enableBashIntegration = true;
+    initLua = ''
+      require("zoxide"):setup { update_db = true }
+    '';
     settings = {
       mgr = {
         sort_by = "natural";
         show_hidden = true;
       };
+      opener = {
+        play-kitty = [
+          {
+            run = "mpv --vo=kitty --vo-kitty-use-shm=yes --really-quiet %s";
+            block = true;
+            desc = "Play in kitty";
+            for = "unix";
+          }
+        ];
+        play-window = [
+          {
+            run = "mpv --force-window %s";
+            orphan = true;
+            desc = "Play in mpv window";
+            for = "unix";
+          }
+        ];
+        view-kitty = [
+          {
+            run = "mpv --vo=kitty --vo-kitty-use-shm=yes --image-display-duration=inf --autocreate-playlist=same --really-quiet %s";
+            block = true;
+            desc = "View folder in kitty";
+            for = "unix";
+          }
+        ];
+        pdf-kitty = [
+          {
+            run = "meowpdf %s";
+            block = true;
+            desc = "View pdf in kitty";
+            for = "unix";
+          }
+        ];
+      };
+      open.prepend_rules = [
+        {
+          url = "*.patch";
+          use = "edit";
+        }
+        {
+          mime = "image/*";
+          use = [ "view-kitty" ];
+        }
+        {
+          mime = "application/pdf";
+          use = [ "pdf-kitty" ];
+        }
+        {
+          mime = "video/*";
+          use = [
+            "play-kitty"
+            "play-window"
+          ];
+        }
+      ];
     };
     keymap = {
       mgr.prepend_keymap = [
@@ -70,7 +135,6 @@
       ];
     };
     plugins = with pkgs.yaziPlugins; {
-
       chmod.package = chmod;
       mount.package = mount;
       recycle-bin = {

@@ -1,0 +1,118 @@
+From 3208e307277e760d91ba84dc0ed545c9e8b5f47c Mon Sep 17 00:00:00 2001
+From: you <you@localhost>
+Date: Thu, 10 Dec 2026 22:47:55 -0800
+Subject: [PATCH] vo_kitty: send RGBA frames so letterbox bars are transparent
+
+Switch the kitty VO from 24-bit RGB (f=24) to straight-alpha RGBA (f=32)
+and clear the area outside the video to fully transparent pixels instead
+of black, so the terminal's own (possibly translucent) background shows
+through. Images with an alpha channel keep it, and the OSD is still
+blended correctly over the transparent area.
+---
+ video/out/vo_kitty.c | 41 +++++++++++++++++++++++++++++++++--------
+ 1 file changed, 33 insertions(+), 8 deletions(-)
+
+diff --git a/video/out/vo_kitty.c b/video/out/vo_kitty.c
+index 2009f27..21a6401 100644
+--- a/video/out/vo_kitty.c
++++ b/video/out/vo_kitty.c
+@@ -20,6 +20,7 @@
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <string.h>
+ 
+ #include "config.h"
+ 
+@@ -41,15 +42,15 @@
+ #include "video/sws_utils.h"
+ #include "video/mp_image.h"
+ 
+-#define IMGFMT IMGFMT_RGB24
+-#define BYTES_PER_PX 3
++#define IMGFMT IMGFMT_RGBA
++#define BYTES_PER_PX 4
+ #define DEFAULT_WIDTH_PX  320
+ #define DEFAULT_HEIGHT_PX 240
+ #define DEFAULT_WIDTH 80
+ #define DEFAULT_HEIGHT 25
+ 
+-#define KITTY_ESC_IMG        "\033_Ga=T,f=24,s=%d,v=%d,C=1,q=2,m=1;"
+-#define KITTY_ESC_IMG_SHM    "\033_Ga=T,t=s,f=24,s=%d,v=%d,C=1,q=2,m=1;%s"
++#define KITTY_ESC_IMG        "\033_Ga=T,f=32,s=%d,v=%d,C=1,q=2,m=1;"
++#define KITTY_ESC_IMG_SHM    "\033_Ga=T,t=s,f=32,s=%d,v=%d,C=1,q=2,m=1;%s"
+ #define KITTY_ESC_CONTINUE   "\033_Gm=%d;"
+ static const bstr KITTY_ESC_END = bstr0_lit("\033\\");
+ static const bstr KITTY_ESC_DELETE_ALL = bstr0_lit("\033_Ga=d;");
+@@ -108,6 +109,27 @@ static inline void append_asprintf_passthrough(struct priv *p, bstr *bs,
+     bstr_xappend(NULL, bs, p->dcs_suffix);
+ }
+ 
++// Fill rc with fully transparent pixels (all zero bytes in RGBA), so the
++// terminal background shows through instead of black.
++static void clear_transparent(struct mp_image *img, struct mp_rect rc)
++{
++    int w = rc.x1 - rc.x0;
++    if (w <= 0)
++        return;
++    for (int y = rc.y0; y < rc.y1; y++)
++        memset(img->planes[0] + y * img->stride[0] + rc.x0 * BYTES_PER_PX,
++               0, w * BYTES_PER_PX);
++}
++
++// Clear everything outside rc to transparent.
++static void clear_transparent_inv(struct mp_image *img, struct mp_rect rc)
++{
++    struct mp_rect clr[4];
++    int cnt = mp_rect_subtract(&(struct mp_rect){0, 0, img->w, img->h}, &rc, clr);
++    for (int n = 0; n < cnt; n++)
++        clear_transparent(img, clr[n]);
++}
++
+ static void close_shm(struct priv *p)
+ {
+ #if HAVE_POSIX_SHM
+@@ -168,7 +190,7 @@ static void set_out_params(struct vo *vo)
+     p->top  = p->opts.top > 0 ? p->opts.top : 0;
+     p->left = p->opts.left > 0 ? p->opts.left : 0;
+ 
+-    p->buffer_size = 3 * vo->dwidth * vo->dheight;
++    p->buffer_size = BYTES_PER_PX * vo->dwidth * vo->dheight;
+     p->output_size = AV_BASE64_SIZE(p->buffer_size);
+ }
+ 
+@@ -197,12 +219,15 @@ static int reconfig(struct vo *vo, struct mp_image_params *params)
+         .h = p->height,
+         .p_w = 1,
+         .p_h = 1,
++        .repr = {.sys = PL_COLOR_SYSTEM_RGB, .alpha = PL_ALPHA_INDEPENDENT},
+     };
+ 
+     p->frame = mp_image_alloc(IMGFMT, vo->dwidth, vo->dheight);
+     if (!p->frame)
+         return -1;
+-    mp_image_clear(p->frame, 0, 0, p->frame->w, p->frame->h);
++    // kitty expects straight (non-premultiplied) alpha
++    p->frame->params.repr.alpha = PL_ALPHA_INDEPENDENT;
++    clear_transparent(p->frame, (struct mp_rect){0, 0, p->frame->w, p->frame->h});
+ 
+     if (mp_sws_reinit(p->sws) < 0)
+         return -1;
+@@ -267,12 +292,12 @@ static bool draw_frame(struct vo *vo, struct vo_frame *frame)
+         src_rc.y0 = MP_ALIGN_DOWN(src_rc.y0, mpi->fmt.align_y);
+         mp_image_crop_rc(mpi, src_rc);
+ 
+-        mp_image_clear_rc_inv(p->frame, p->dst);
++        clear_transparent_inv(p->frame, p->dst);
+         struct mp_image dst = *p->frame;
+         mp_image_crop_rc(&dst, p->dst);
+         mp_sws_scale(p->sws, &dst, mpi);
+     } else {
+-        mp_image_clear(p->frame, 0, 0, p->frame->w, p->frame->h);
++        clear_transparent(p->frame, (struct mp_rect){0, 0, p->frame->w, p->frame->h});
+     }
+ 
+     osd_draw_on_image(vo->osd, p->osd, mpi ? mpi->pts : 0, 0, p->frame);
+-- 
+2.43.0
+

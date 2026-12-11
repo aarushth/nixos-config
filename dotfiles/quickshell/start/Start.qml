@@ -32,12 +32,24 @@ Scope {
                 bottom: true
                 right: true
             }
+            function launch(entry: DesktopEntry) {
+                if (!entry.runInTerminal) {
+                    entry.execute();
+                    return;
+                }
+                // drop %u/%F/etc. field codes, unescape %%
+                const cmd = entry.execString.replace(/%[fFuUdDnNickvm]/g, "").replace(/%%/g, "%").trim();
+                Quickshell.execDetached({
+                    command: ["sh", "-c", `exec xdg-terminal-exec ${cmd}`],
+                    workingDirectory: entry.workingDirectory || Quickshell.env("HOME")
+                });
+            }
             contentItem {
                 Keys.onPressed: event => {
                     if (event.key == Qt.Key_Return) {
                         let entry = filteredEntries[entryIcons.currentIndex];
                         if (entry)
-                            entry.execute();
+                            launch(entry);
                         exitAnim.start();
                         event.accepted = true;
                     } else if (event.key >= 65 && event.key <= 90) {
