@@ -8,4 +8,5 @@ QtObject{
 	signal resetTimer()
 	signal unlocked()
 	signal unlockScreenUp()
+	signal lockReleased()
 }

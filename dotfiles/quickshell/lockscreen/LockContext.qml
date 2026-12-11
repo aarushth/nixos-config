@@ -8,6 +8,9 @@ Scope {
 
     signal failure
     property bool verifying: false
+    // false after abort(), so a late Error/MaxTries from a killed session
+    // doesn't restart PAM (e.g. right before suspend)
+    property bool wanted: false
     property alias message: pam.message
     property alias messageIsError: pam.messageIsError
     property alias responseRequired: pam.responseRequired
@@ -18,10 +21,13 @@ Scope {
         onResponseRequiredChanged: if (responseRequired)
             root.verifying = false
         onCompleted: result => {
+            if (!root.wanted)
+                return;
             if (result !== PamResult.Success)
                 root.verifying = false;
             switch (result) {
             case PamResult.Success:
+                root.wanted = false;
                 Lockevents.unlocked();
                 break;
             case PamResult.Failed:
@@ -44,10 +50,12 @@ Scope {
         }
     }
     function abort() {
+        root.wanted = false;
         root.verifying = false;
         pam.abort();
     }
     function restart() {
+        root.wanted = true;
         root.verifying = false;
         pam.abort();
         pam.start();

@@ -69,42 +69,94 @@ ShellRoot {
     }
     property bool shouldShowLockscreen: false
     property bool shouldShowUnlockscreen: false
-    property int screens: Quickshell.screens.length
+
+    // put the real session lock up. The intro (if showing) stays up until the
+    // compositor confirms the lock surface covers every output, so the desktop
+    // never flashes between the two.
+    function lockNow() {
+        console.info("lockscreen: locking");
+        sessionLock.locked = true;
+        resetCountdown();
+        if (shouldShowLockscreen)
+            introHideFallback.restart();
+    }
+    function unlockNow() {
+        console.info("lockscreen: unlocking");
+        suspendTimer.stop();
+        countdown.stop();
+        lockContext.abort();
+        sessionLock.locked = false;
+    }
+    // in case `secure` never flips (e.g. already secure), don't leave the intro up
+    Timer {
+        id: introHideFallback
+        interval: 1000
+        onTriggered: root.shouldShowLockscreen = false
+    }
+    // (re)start PAM so fingerprint/face/password prompts are live
+    function startAuth() {
+        resetTimer.stop();
+        invert = false;
+        displayText = "SYSTEM LOCKED";
+        lockContext.restart();
+    }
+    function resetCountdown() {
+        suspendTimer.restart();
+        countdown.restart();
+    }
+
     IpcHandler {
         target: "lockscreen"
+        // manual lock (loginctl lock-session / wlogout): intro animation, then lock + PAM
         function lock() {
-            root.shouldShowLockscreen = true;
+            if (!sessionLock.locked)
+                root.shouldShowLockscreen = true;
         }
+        // hypridle timeout: same as a manual lock (intro -> lock -> PAM);
+        // the lock screen's countdown handles suspending
+        function idle() {
+            lock();
+        }
+        // before sleep: make sure we're locked, and stop PAM so face auth
+        // isn't holding the camera across suspend
         function presleep() {
-            Lockevents.onIntroCompleted();
+            lockContext.abort();
+            if (!sessionLock.locked)
+                root.lockNow();
         }
+        // after wake: start PAM and give a fresh countdown
         function postsleep() {
-            if (lock.locked) {
-                lockContext.restart();
-                displayText = "SCAN  FACE";
+            if (sessionLock.locked) {
+                root.startAuth();
+                root.resetCountdown();
             }
         }
     }
+
     property int timer: 0
     property int timeout: 60
     NumberAnimation {
         id: countdown
-        running: true
         from: timeout
         to: 0
         duration: timeout * 1000
         target: root
         property: "timer"
     }
+    // suspend after `timeout` seconds of inactivity on the lock screen
     Timer {
         id: suspendTimer
         interval: timeout * 1000
-        running: lock.locked
         repeat: true
         onTriggered: {
-            suspend.startDetached();
+            if (!sessionLock.locked) {
+                console.warn("lockscreen: suspend timer fired while unlocked, ignoring");
+                stop();
+                countdown.stop();
+                return;
+            }
             countdown.restart();
-            lockContext.restart();
+            suspend.startDetached();
         }
     }
 
@@ -114,35 +166,28 @@ ShellRoot {
             root.shouldShowLockscreen = false;
         }
         function onIntroCompleted() {
-            lock.locked = true;
-            lockContext.restart();
-            Lockevents.resetTimer();
-            Qt.callLater(() => {
-                root.shouldShowLockscreen = false;
-            });
+            root.lockNow();
+            root.startAuth();
         }
-
         function onResetTimer() {
-            suspendTimer.restart();
-            countdown.restart();
+            if (sessionLock.locked)
+                root.resetCountdown();
         }
         function onUnlocked() {
             root.shouldShowUnlockscreen = true;
         }
         function onUnlockScreenUp() {
-            lock.locked = false;
-            suspendTimer.stop();
+            root.unlockNow();
         }
     }
     readonly property var suspend: Process {
-        command: ["sh", "-c", "systemctl suspend"]
+        command: ["systemctl", "suspend"]
     }
 
     Variants {
         model: Quickshell.screens
         delegate: Item {
-            id: root
-            property var modelData
+            required property var modelData
 
             LazyLoader {
                 active: shouldShowLockscreen
@@ -160,8 +205,18 @@ ShellRoot {
         }
     }
     WlSessionLock {
-        id: lock
+        id: sessionLock
         locked: false
+
+        onSecureStateChanged: {
+            console.info("lockscreen: secure =", secure);
+            if (secure) {
+                introHideFallback.stop();
+                root.shouldShowLockscreen = false;
+            } else {
+                Lockevents.lockReleased();
+            }
+        }
 
         surface: WlSessionLockSurface {
             color: Theme.bgBase

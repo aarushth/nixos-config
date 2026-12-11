@@ -14,12 +14,38 @@ PanelWindow {
     // backingWindowVisible flips before anything is drawn, so wait for the
     // first frame to actually be submitted to the compositor before unlocking
     property bool frameReady: false
+    // don't start the exit animation until the session lock is actually gone
+    // AND the compositor has drawn us since then (frame callbacks only arrive
+    // once we're really on screen). After resume, presentation can stall for a
+    // second or so, and an animation started earlier would finish unseen.
+    property bool lockReleased: false
     Connections {
         target: base.Window.window
-        enabled: !exitWindow.frameReady
         function onFrameSwapped() {
-            exitWindow.frameReady = true;
-            Lockevents.unlockScreenUp();
+            if (!exitWindow.frameReady) {
+                exitWindow.frameReady = true;
+                Lockevents.unlockScreenUp();
+            } else if (exitWindow.lockReleased && !exitAnim.running && !exitAnim.started) {
+                exitAnim.started = true;
+                exitAnim.start();
+            }
+        }
+    }
+    Connections {
+        target: Lockevents
+        function onLockReleased() {
+            exitWindow.lockReleased = true;
+            base.Window.window.update(); // request a frame so frameSwapped fires
+            startFallback.start();
+        }
+    }
+    // safety net: never sit on a frozen unlock screen
+    Timer {
+        id: startFallback
+        interval: 750
+        onTriggered: if (!exitAnim.started) {
+            exitAnim.started = true;
+            exitAnim.start();
         }
     }
     property var corners: [
@@ -79,7 +105,9 @@ PanelWindow {
 
     color: "transparent"
     SequentialAnimation {
-        running: true
+        id: exitAnim
+        property bool started: false
+        running: false
         PropertyAction {
             target: centerText
             property: "text"
