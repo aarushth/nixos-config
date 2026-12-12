@@ -15,7 +15,9 @@
 		enableDefaultConfig = false;
 		settings."github.com" = {
 			User = "git";
-			identityFile = "~/.ssh/id_ed25519";
+			# Private key lives in KeePassXC; the .pub selects the matching agent key.
+			identityFile = "~/.ssh/id_ed25519.pub";
+			IdentitiesOnly = "yes";
 			AddKeysToAgent = "yes";
 		};
 	};
