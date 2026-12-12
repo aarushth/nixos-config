@@ -128,7 +128,6 @@
         theme[process_start]="#9999ff"
         theme[process_mid]="#4d4dff"
         theme[process_end]="#a64dff"
-
       '';
     };
   };

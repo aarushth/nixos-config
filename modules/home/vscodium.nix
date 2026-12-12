@@ -40,14 +40,22 @@ let
     (st "stm32cube-ide-bundles-manager" "1.5.1" "sha256-hrX9wNkyUaC8IpY35NKs6NEePD/qesdD+i+9at6v5KA=")
     (st "stm32cube-ide-clangd" "1.1.0" "sha256-1tyzWWjf91DxzkaDzqRJv0PPIdboGtBHtqgn7gnDCHM=")
     (st "stm32cube-ide-debug-core" "1.5.1" "sha256-jNZ5cFUg+JKWEWw8XITqCLvxiuhz3CIBoynUkPeWfAg=")
-    (st "stm32cube-ide-debug-generic-gdbserver" "1.5.1" "sha256-5U8U9x7/cD8e8aTb8dmliQYr2JT8V+Zwc6tlsINIwoc=")
-    (st "stm32cube-ide-debug-jlink-gdbserver" "1.5.1" "sha256-hDg9Zf09oonQfCqYbN3Rdn99eucts8qtIHa6quJGvDA=")
-    (st "stm32cube-ide-debug-stlink-gdbserver" "1.5.1" "sha256-C6Mqd6WWhsnpcZ/Xg5KaXwOWM65+khtDzaFIPvh5g/g=")
+    (st "stm32cube-ide-debug-generic-gdbserver" "1.5.1"
+      "sha256-5U8U9x7/cD8e8aTb8dmliQYr2JT8V+Zwc6tlsINIwoc="
+    )
+    (st "stm32cube-ide-debug-jlink-gdbserver" "1.5.1"
+      "sha256-hDg9Zf09oonQfCqYbN3Rdn99eucts8qtIHa6quJGvDA="
+    )
+    (st "stm32cube-ide-debug-stlink-gdbserver" "1.5.1"
+      "sha256-C6Mqd6WWhsnpcZ/Xg5KaXwOWM65+khtDzaFIPvh5g/g="
+    )
     (st "stm32cube-ide-project-manager" "1.5.1" "sha256-t22CBgkkgeR75BEblGwdHYKLrWm62gBmk+8hHxkAXNA=")
     (st "stm32cube-ide-registers" "1.5.0" "sha256-xyz8+0DqNZ134EoK7Q3XIckLbw76oLmqt9WzsH5UGDo=")
     (st "stm32cube-ide-rtos" "1.5.0" "sha256-7aca1ksaqKb3OP2xWppvip2PujIkhghiAoPY8vZbLPQ=")
     (mkExt "eclipse-cdt" "serial-monitor" "2.0.0" "sha256-CyYTZ0Xek26r/0TBMmdFCSjLo/bnBIrK4EvX2LtyBW4=")
-    (mkExt "eclipse-cdt" "memory-inspector" "1.3.0" "sha256-F7Fq4lvuVosfYa2bLWRZTpkYvekaLnCaye4jrWamLi4=")
+    (mkExt "eclipse-cdt" "memory-inspector" "1.3.0"
+      "sha256-F7Fq4lvuVosfYa2bLWRZTpkYvekaLnCaye4jrWamLi4="
+    )
     pkgs.vscode-extensions.ms-vscode.cmake-tools
   ];
 in
@@ -86,7 +94,9 @@ in
       extensions = stm32Extensions ++ [
         pkgs.vscode-extensions.vscodevim.vim
         pkgs.vscode-extensions.github.github-vscode-theme
-        (mkExt "gustavoinacio" "oled-neon-theme" "0.0.9" "sha256-Jjl4GBidxhd95uCb4iBcnNGXBxAG21rNB7JdZpd0phY=")
+        (mkExt "gustavoinacio" "oled-neon-theme" "0.0.9"
+          "sha256-Jjl4GBidxhd95uCb4iBcnNGXBxAG21rNB7JdZpd0phY="
+        )
       ];
 
       userSettings = {

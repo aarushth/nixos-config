@@ -37,7 +37,7 @@ QtObject {
     readonly property var preferTitles: ["STEAM_PROTON", "KITTY"]
     readonly property var classIconsMap: new Map([
         //apps
-        ["FIREFOX", "󰈹"], ["SPOTATUI", ""], ["WARP-TASKBAR", ""], ["SATTY", "󱇣"], ["ONEDRIVE_TRAY", "󰏊"], ["COM.OBSPROJECT.STUDIO", "󰄄"], ["MPV", ""], ["ZOOM", ""], ["KEEPASSXC", "󱉽"],
+        ["FIREFOX", "󰈹"], ["SPOTATUI", ""], ["SATTY", "󱇣"], ["ONEDRIVE_TRAY", "󰏊"], ["COM.OBSPROJECT.STUDIO", "󰄄"], ["MPV", ""], ["ZOOM", ""], ["KEEPASSXC", "󱉽"],
         //coding
         ["KITTY", ""], ["VSCODIUM", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["MMS", "󱇷"], ["JETBRAINS-STUDIO", "󰀴"],
         // email

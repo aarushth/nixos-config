@@ -5,7 +5,7 @@
   ...
 }:
 let
-  onedrive-tray = pkgs.callPackage ../../pkgs/onedrive-tray.nix { };
+  onedrive-tray = pkgs.callPackage ./onedrive-tray.nix { };
 in
 {
   programs.onedrive = {

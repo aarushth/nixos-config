@@ -1,5 +1,12 @@
 { pkgs, ... }:
 let
+
+  environment.systemPackages = with pkgs; [
+    (pkgs.python314.withPackages (ps: [
+      ps.dbus-python
+    ]))
+  ];
+
   # JoinNow (SecureW2) writes its certs here and points the NetworkManager
   # profile at them, but wpa_supplicant runs as its own user with
   # ProtectHome=yes, so it can never read them in place.

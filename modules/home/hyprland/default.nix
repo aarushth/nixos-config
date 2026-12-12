@@ -45,4 +45,8 @@
   };
   services.hypridle.enable = true;
   services.hyprpolkitagent.enable = true;
+
+  imports = [
+    ./hyprexpo.nix
+  ];
 }

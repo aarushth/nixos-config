@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  mms = pkgs.callPackage ../../pkgs/mms.nix { };
+  mms = pkgs.callPackage ./mms.nix { };
 in
 {
   home.packages = [

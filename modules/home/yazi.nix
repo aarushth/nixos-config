@@ -16,25 +16,20 @@
     defaultApplications."inode/directory" = "yazi-kitty.desktop";
   };
 
-  xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
-    [filechooser]
-    default_dir = $HOME
-    open_mode = suggested
-    save_mode = last
-    env = TERMCMD=kitty --class float -o background_opacity=1.0
-  '';
+  xdg.configFile."xdg-desktop-portal-termfilechooser/config".source =
+    (pkgs.formats.ini { }).generate "config"
+      {
+        filechooser = {
+          default_dir = "$HOME";
+          open_mode = "suggested";
+          save_mode = "last";
+          env = "TERMCMD=kitty --class float -o background_opacity=1.0";
+        };
+      };
 
   home.packages = with pkgs; [
     trash-cli
     meowpdf
-  ];
-  programs.mpv.enable = true;
-  nixpkgs.overlays = [
-    (final: prev: {
-      mpv-unwrapped = prev.mpv-unwrapped.overrideAttrs (old: {
-        patches = (old.patches or [ ]) ++ [ ../../patches/mpv-kitty-alpha.patch ];
-      });
-    })
   ];
   programs.yazi = {
     enable = true;

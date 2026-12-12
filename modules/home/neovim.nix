@@ -5,7 +5,6 @@
     gcc
     cargo
     rustc
-    bun
     pkgs.kdePackages.qtdeclarative
     nixfmt
     prettierd

@@ -7,7 +7,7 @@
 let
   # Extra QML modules quickshell should be able to import.
   qmlModules = [
-    (pkgs.callPackage ../../pkgs/qtquickdesigner-components.nix { }) # QtQuick.Studio.*
+    (pkgs.callPackage ./qtquickdesigner-components.nix { }) # QtQuick.Studio.*
     pkgs.qt6.qt5compat # Qt5Compat.GraphicalEffects
   ];
   qmlPath = lib.makeSearchPath pkgs.qt6.qtbase.qtQmlPrefix qmlModules;
