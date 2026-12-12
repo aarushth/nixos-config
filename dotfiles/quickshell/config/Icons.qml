@@ -37,7 +37,7 @@ QtObject {
     readonly property var preferTitles: ["STEAM_PROTON", "KITTY"]
     readonly property var classIconsMap: new Map([
         //apps
-        ["FIREFOX", "󰈹"], ["SPOTATUI", ""], ["WARP-TASKBAR", ""], ["SATTY", "󱇣"], ["ONEDRIVE_TRAY", "󰏊"], ["COM.OBSPROJECT.STUDIO", "󰄄"], ["MPV", ""], ["BITWARDEN", "󰞀"], ["ZOOM", ""],
+        ["FIREFOX", "󰈹"], ["SPOTATUI", ""], ["WARP-TASKBAR", ""], ["SATTY", "󱇣"], ["ONEDRIVE_TRAY", "󰏊"], ["COM.OBSPROJECT.STUDIO", "󰄄"], ["MPV", ""], ["ZOOM", ""], ["KEEPASSXC", "󱉽"],
         //coding
         ["KITTY", ""], ["VSCODIUM", ""], ["NVIM", ""], ["STM32CUBEMX", "󰻟"], ["MMS", "󱇷"], ["JETBRAINS-STUDIO", "󰀴"],
         // email
@@ -47,7 +47,7 @@ QtObject {
         //tui
         ["BTOP", ""], ["NMTUI", ""], ["BLUETUI", "󰂯"], ["YAZI", ""], ["CLAUDE", ""], ["CLIPSE", ""], ["HYPRMONCFG", "󰍺"], ["JOPLIN", ""], ["GDU", "󰋊"],
         //games
-        ["ALEPHONE", gameIcon], ["HADES", gameIcon], ["CLASSIC MARATHON", gameIcon], ["WATCH_DOGS", gameIcon], ["GAMESCOPE", gameIcon], ["BATMAN ARKHAM ASYLUM GOTY EDITION", gameIcon], ["MINECRAFT", "󰍳"], ["ORG.PRISMLAUNCHER.PRISMLAUNCHER", ""], ["STEAM", "󰓓"],
+        ["ALEPHONE", gameIcon], ["HADES", gameIcon], ["CLASSIC MARATHON", gameIcon], ["WATCH_DOGS", gameIcon], ["STEAM_APP", gameIcon], ["BATMAN ARKHAM ASYLUM GOTY EDITION", gameIcon], ["MINECRAFT", "󰍳"], ["ORG.PRISMLAUNCHER.PRISMLAUNCHER", ""], ["STEAM", "󰓓"],
         //system apps
         ["WL-KBPTR", ""], ["QUICKSHELL-WALLPAPER-PICKER", "󰸉"], ["HYPRPOLKITAGENT", "󰌾"], ["BIOPASS", "󰌾"], ["KDE PARTITION MANAGER", ""], ["NIXOS MANUAL", ""], ["MANAGE PRINTING", "󰐪"]])
     readonly property var brightnessIcons: ["󰹐", "󱩎", "󱩏", "󱩐", "󱩑", "󱩒", "󱩓", "󱩔", "󱩕", "󱩖", "󰛨"]

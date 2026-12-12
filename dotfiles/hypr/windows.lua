@@ -86,7 +86,7 @@ for _, className in ipairs({
 	"com.gabm.satty",
 	"warp-taskbar",
 	"hyprland-share-picker",
-	"bitwarden",
+	"org.keepassxc.KeePassXC",
 	"zoom",
 }) do
 	hl.window_rule({

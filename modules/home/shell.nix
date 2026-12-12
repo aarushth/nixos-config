@@ -6,12 +6,20 @@
     options = [ "--cmd cd" ];
   };
   programs.fzf.enable = true;
+  # Load a project's flake devShell on cd (`use flake` in .envrc).
+  programs.direnv = {
+    enable = true;
+    enableBashIntegration = true;
+    nix-direnv.enable = true;
+  };
   home.packages = with pkgs; [
     fastfetch
     lazygit
     unzip
     wl-clipboard
     claude-code
+    gh
+    awscli2
   ];
 
   xdg.mimeApps.defaultApplications."x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
@@ -70,7 +78,11 @@
       SEP_BLUE_TO_PINK="\[\e[38;2;''${r1};''${g1};''${b1};48;2;''${r2};''${g2};''${b2}m\]"
       SEP_PINK_TO_GREEN="\[\e[38;2;''${r2};''${g2};''${b2};49m\]"
 
-      PS1="''${BLUE} \\u@\\h ''${SEP_BLUE_TO_PINK}''${PINK} \\w ''${SEP_PINK_TO_GREEN}''${GREEN} \[\e[0m\]\$ "
+      # A snowflake at the start of the prompt while a Nix dev shell is loaded
+      # (direnv `use flake` or `nix develop` both set IN_NIX_SHELL).
+      __nix_ps1() { [ -n "$IN_NIX_SHELL" ] && printf '❄ '; }
+
+      PS1="''${BLUE} \$(__nix_ps1)\\u@\\h ''${SEP_BLUE_TO_PINK}''${PINK} \\w ''${SEP_PINK_TO_GREEN}''${GREEN} \[\e[0m\]\$ "
 
       export PS1
     '';

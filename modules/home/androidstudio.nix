@@ -5,4 +5,7 @@
     android-tools
   ];
 
+  home.file.".ideavimrc".text = ''
+    set clipboard+=unnamedplus
+  '';
 }

@@ -20,6 +20,7 @@ in
     "/Documents"
     "/colleg"
     "/iatra"
+    "/imp"
   ];
 
   systemd.user.services.onedrive-tray = {
