@@ -13,8 +13,8 @@ hl.config({
 		touchpad = {
 			natural_scroll = true,
 			clickfinger_behavior = false,
-			middle_button_emulation = true,
-			tap_to_click = false,
+			middle_button_emulation = false,
+			tap_to_click = true,
 		},
 	},
 })

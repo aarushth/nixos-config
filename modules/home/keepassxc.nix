@@ -41,7 +41,7 @@ in
       };
       Security = {
         LockDatabaseIdle = true;
-        LockDatabaseIdleSeconds = 60;
+        LockDatabaseIdleSeconds = 300;
       };
       FdoSecrets = {
         Enabled = true;

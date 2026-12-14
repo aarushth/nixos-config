@@ -24,6 +24,10 @@
       url = "github:LargeModGames/spotatui";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixcord = {
+      url = "github:4evy/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -51,6 +55,7 @@
           extraSpecialArgs = { inherit inputs; };
           modules = [
             ./home/aarushth.nix
+            inputs.nixcord.homeModules.nixcord
           ];
         };
       };

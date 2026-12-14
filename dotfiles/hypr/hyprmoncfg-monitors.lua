@@ -10,12 +10,19 @@ hl.monitor({
   sdr_max_luminance = 80,
 })
 
+hl.monitor({
+  output = "desc:Samsung Electric Company S27R65x H4TR501058",
+  mode = "1920x1080@74.97",
+  position = "-1920x-40",
+  scale = 1,
+  vrr = 0,
+  sdr_min_luminance = 0.2,
+  sdr_max_luminance = 80,
+})
+
 hl.workspace_rule({ workspace = "1", monitor = "desc:Lenovo Group Limited 0x403A", default = true, persistent = true })
 hl.workspace_rule({ workspace = "2", monitor = "desc:Lenovo Group Limited 0x403A" })
 hl.workspace_rule({ workspace = "3", monitor = "desc:Lenovo Group Limited 0x403A" })
-hl.workspace_rule({ workspace = "4", monitor = "desc:Lenovo Group Limited 0x403A" })
-hl.workspace_rule({ workspace = "5", monitor = "desc:Lenovo Group Limited 0x403A" })
-hl.workspace_rule({ workspace = "6", monitor = "desc:Lenovo Group Limited 0x403A" })
 hl.workspace_rule({ workspace = "7", monitor = "desc:Lenovo Group Limited 0x403A" })
 hl.workspace_rule({ workspace = "8", monitor = "desc:Lenovo Group Limited 0x403A" })
 hl.workspace_rule({ workspace = "9", monitor = "desc:Lenovo Group Limited 0x403A" })

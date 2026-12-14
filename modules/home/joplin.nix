@@ -6,7 +6,7 @@
 
   xdg.configFile."joplin/keymap.json".source = (pkgs.formats.json { }).generate "keymap.json" [
     {
-      keys = [ "=" ];
+      keys = [ ":" ];
       type = "function";
       command = "enter_command_line_mode";
     }

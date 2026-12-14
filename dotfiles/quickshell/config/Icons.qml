@@ -43,7 +43,7 @@ QtObject {
         // email
         ["THUNDERBIRD", ""], ["ZOHO MAIL - DESKTOP", ""],
         // messaging
-        ["ZAPFAST", ""], ["DISCORD", ""],
+        ["ZAPFAST", ""], ["VESKTOP", ""],
         //tui
         ["BTOP", ""], ["NMTUI", ""], ["BLUETUI", "󰂯"], ["YAZI", ""], ["CLAUDE", ""], ["CLIPSE", ""], ["HYPRMONCFG", "󰍺"], ["JOPLIN", ""], ["GDU", "󰋊"],
         //games

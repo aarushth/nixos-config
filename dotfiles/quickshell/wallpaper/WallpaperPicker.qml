@@ -56,7 +56,7 @@ Item {
         switchAnim.running = true;
     }
     function changeWallpaper() {
-        Quickshell.execDetached(["awww", "img", url, "--transition-type", "none"]);
+        Quickshell.execDetached(["hyprctl", "hyprpaper", "wallpaper", `,${url},`]);
     }
     readonly property string srcDir: Quickshell.env("HOME") + "/nixos-config/dotfiles/quickshell/config/wallpapers/"
 
@@ -82,7 +82,7 @@ Item {
             script: root.changeWallpaper()
         }
         PauseAnimation {
-            duration: 300
+            duration: 100
         }
         ScriptAction {
             script: animating = false

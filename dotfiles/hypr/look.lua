@@ -34,6 +34,7 @@ hl.config({
 	},
 	misc = {
 		force_default_wallpaper = 0,
+		middle_click_paste = false,
 		disable_hyprland_logo = true,
 		disable_splash_rendering = true,
 		focus_on_activate = true,
@@ -43,6 +44,3 @@ hl.config({
 		enabled = true,
 	},
 })
-hl.on("monitor.layout_changed", function()
-	hl.exec_cmd("sleep 2 && awww restore")
-end)
