@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 let
   inherit (pkgs.vscode-utils) extensionFromVscodeMarketplace;
 
@@ -63,6 +63,11 @@ in
   programs.vscodium = {
     enable = true;
 
+    # Keep ~/.vscode-oss/extensions Nix-managed so marketplace auto-updates
+    # can't shadow the pinned ST extensions (whose store paths are baked into
+    # cmake.environment.PATH below).
+    mutableExtensionsDir = false;
+
     # Run VSCodium in an FHS env so the prebuilt binaries shipped in the ST
     # extensions and downloaded into ~/.local/share/stm32cube/bundles
     # (arm-none-eabi gcc/gdb, cube-cmake, ST-Link gdbserver, clangd, ...) work.
@@ -105,6 +110,8 @@ in
         "terminal.integrated.enableImages" = true;
         "debug.allowBreakpointsEverywhere" = true;
         "vim.useSystemClipboard" = true;
+        "extensions.autoUpdate" = "off";
+        "extensions.autoCheckUpdates" = false;
 
         "[c]" = {
           "editor.formatOnSave" = true;
@@ -117,7 +124,10 @@ in
         "cmake.environment" = {
           "PATH" =
             "${extDir stBuildCmake}/resources/cube-cmake/linux/x86_64:"
-            + "${extDir stCore}/resources/binaries/linux/x86_64:\${env.PATH}";
+            # core resolves its location through the ~/.vscode-oss symlink, not
+            # the store path, so this must match that exactly or it rewrites it.
+            + "${config.home.homeDirectory}/.vscode-oss/extensions/${stCore.vscodeExtUniqueId}"
+            + "/resources/binaries/linux/x86_64:\${env.PATH}";
         };
       };
     };

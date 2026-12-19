@@ -15,12 +15,9 @@
     hyprshutdown
     hyprmoncfg
   ];
-
-  services.hyprpaper = {
+  services.awww = {
     enable = true;
   };
-  # hyprmoncfg's bundled unit is WantedBy=default.target, i.e. before Hyprland
-  # is up, so tie it to the graphical session instead.
   systemd.user.services.hyprmoncfgd = {
     Unit = {
       Description = "Hyprland monitor profile daemon (hyprmoncfgd)";

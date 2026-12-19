@@ -147,3 +147,30 @@ hl.window_rule({
 	float = true,
 	center = true,
 })
+local function current_wallpaper(exclude)
+	local p = io.popen("awww query")
+	if not p then
+		return nil
+	end
+	for line in p:lines() do
+		if not line:find(exclude .. ":", 1, true) then
+			local img = line:match("image: (.+)$")
+			if img then
+				p:close()
+				return img
+			end
+		end
+	end
+	p:close()
+end
+
+hl.on("monitor.added", function(m)
+	local t
+	t = hl.timer(function()
+		t:set_enabled(false)
+		local img = current_wallpaper(m.name)
+		if img then
+			hl.exec_cmd(string.format('awww img "%s" -o %s --transition-type none', img, m.name))
+		end
+	end, { timeout = 2000, type = "repeat" })
+end)

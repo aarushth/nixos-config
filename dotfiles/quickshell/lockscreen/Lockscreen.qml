@@ -70,9 +70,6 @@ ShellRoot {
     property bool shouldShowLockscreen: false
     property bool shouldShowUnlockscreen: false
 
-    // put the real session lock up. The intro (if showing) stays up until the
-    // compositor confirms the lock surface covers every output, so the desktop
-    // never flashes between the two.
     function lockNow() {
         console.info("lockscreen: locking");
         sessionLock.locked = true;
@@ -87,13 +84,11 @@ ShellRoot {
         lockContext.abort();
         sessionLock.locked = false;
     }
-    // in case `secure` never flips (e.g. already secure), don't leave the intro up
     Timer {
         id: introHideFallback
         interval: 1000
         onTriggered: root.shouldShowLockscreen = false
     }
-    // (re)start PAM so fingerprint/face/password prompts are live
     function startAuth() {
         resetTimer.stop();
         invert = false;
@@ -107,26 +102,22 @@ ShellRoot {
 
     IpcHandler {
         target: "lockscreen"
-        // manual lock (loginctl lock-session / wlogout): intro animation, then lock + PAM
         function lock() {
             if (!sessionLock.locked)
                 root.shouldShowLockscreen = true;
         }
-        // hypridle timeout: same as a manual lock (intro -> lock -> PAM);
-        // the lock screen's countdown handles suspending
         function idle() {
             lock();
         }
-        // before sleep: make sure we're locked, and stop PAM so face auth
-        // isn't holding the camera across suspend
         function presleep() {
             lockContext.abort();
             if (!sessionLock.locked)
                 root.lockNow();
         }
-        // after wake: start PAM and give a fresh countdown
         function postsleep() {
             if (sessionLock.locked) {
+                invert = false;
+                displayText = "SYSTEM LOCKED";
                 root.startAuth();
                 root.resetCountdown();
             }
@@ -143,7 +134,6 @@ ShellRoot {
         target: root
         property: "timer"
     }
-    // suspend after `timeout` seconds of inactivity on the lock screen
     Timer {
         id: suspendTimer
         interval: timeout * 1000

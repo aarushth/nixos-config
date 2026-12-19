@@ -49,7 +49,7 @@ QtObject {
         //games
         ["ALEPHONE", gameIcon], ["HADES", gameIcon], ["CLASSIC MARATHON", gameIcon], ["WATCH_DOGS", gameIcon], ["STEAM_APP", gameIcon], ["BATMAN ARKHAM ASYLUM GOTY EDITION", gameIcon], ["MINECRAFT", "󰍳"], ["ORG.PRISMLAUNCHER.PRISMLAUNCHER", ""], ["STEAM", "󰓓"],
         //system apps
-        ["WL-KBPTR", ""], ["QUICKSHELL-WALLPAPER-PICKER", "󰸉"], ["HYPRPOLKITAGENT", "󰌾"], ["BIOPASS", "󰌾"], ["KDE PARTITION MANAGER", ""], ["NIXOS MANUAL", ""], ["MANAGE PRINTING", "󰐪"]])
+        ["WL-KBPTR", ""], ["QUICKSHELL-WALLPAPER-PICKER", "󰸉"], ["HYPRPOLKITAGENT", "󰌾"], ["BIOPASS", "󰌾"], ["KDE PARTITION MANAGER", ""], ["NIXOS MANUAL", ""], ["MANAGE PRINTING", "󰐪"], ["IMPRESSION", "󱊟"]])
     readonly property var brightnessIcons: ["󰹐", "󱩎", "󱩏", "󱩐", "󱩑", "󱩒", "󱩓", "󱩔", "󱩕", "󱩖", "󰛨"]
     readonly property string volumeOff: "󰖁"
     readonly property string volumeLow: "󰕿"
